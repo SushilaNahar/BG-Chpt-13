@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BG Chapter 13</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --indigo:#1a1456;--indigo-mid:#2d2580;--indigo-pale:#e8e6f8;
+  --ivory:#faf8f2;--gold:#b8923a;--gold-pale:#fdf6e8;--gold-light:#e8d5a3;
+  --text-main:#1a1456;--text-body:#2d2a3e;--text-muted:#555;
+  --border:rgba(26,20,86,0.15);--border-gold:rgba(184,146,58,0.3);
+  --green:#1e6b3f;--green-bg:#d4f0e2;
+  --amber:#7a4500;--amber-bg:#fde8c0;
+  --red:#8b1a1a;--red-bg:#fad4d4;
+}
+body{background:#f5f3ed;font-family:'Jost',sans-serif;color:var(--text-body);min-height:100vh;padding:0 0 4rem;}
+.app{max-width:700px;margin:0 auto;padding:1.5rem 1rem 0;}
+
+/* HEADER */
+.hdr{text-align:center;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border);}
+.hdr-eye{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;}
+.hdr-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--text-main);}
+.hdr-sub{font-size:13px;color:var(--text-muted);font-style:italic;font-family:'Cormorant Garamond',serif;margin-top:.25rem;}
+
+/* TABS */
+.tabs{display:flex;margin-bottom:1.5rem;border-bottom:1px solid var(--border);}
+.tab{flex:1;padding:.65rem .25rem;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;background:none;border:none;color:var(--text-muted);border-bottom:2.5px solid transparent;margin-bottom:-1px;transition:color .15s;font-family:'Jost',sans-serif;}
+.tab.active{color:var(--indigo-mid);border-bottom-color:var(--gold);}
+
+/* ── STRUCTURE TAB ── */
+.conn-box{background:var(--indigo-pale);border:0.5px solid rgba(45,37,128,.2);border-radius:10px;padding:.85rem 1rem;margin-bottom:.75rem;}
+.conn-title{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo-mid);margin-bottom:.5rem;}
+.conn-point{font-size:14px;line-height:1.7;color:var(--text-body);padding:.25rem 0 .25rem .9rem;border-left:2px solid var(--indigo-mid);margin-bottom:.25rem;}
+.sec-wrap{margin-bottom:.5rem;}
+.sec-row{display:flex;align-items:center;cursor:pointer;border:1px solid var(--border);border-radius:10px;background:var(--ivory);transition:border-color .15s;}
+.sec-row:hover{border-color:var(--border-gold);}
+.sec-row.open{border-color:var(--indigo-mid);border-bottom-left-radius:0;border-bottom-right-radius:0;}
+.sec-num{width:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--indigo-pale);padding:.8rem .5rem;}
+.sec-row.open .sec-num{color:var(--indigo-mid);}
+.sec-info{flex:1;padding:.8rem .75rem .8rem 0;}
+.sec-title{font-size:14px;font-weight:500;color:var(--text-main);line-height:1.3;}
+.sec-sub{font-size:11px;color:var(--text-muted);font-style:italic;font-family:'Cormorant Garamond',serif;margin-top:.2rem;}
+.sec-verses{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:.25rem;}
+.sec-arrow{width:32px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:18px;transition:transform .2s;}
+.sec-row.open .sec-arrow{transform:rotate(90deg);color:var(--indigo-mid);}
+.sec-detail{border:1px solid var(--indigo-mid);border-top:none;border-bottom-left-radius:10px;border-bottom-right-radius:10px;background:#fff;display:none;}
+.sec-detail.open{display:block;}
+.detail-inner{padding:.85rem 1rem;}
+.detail-pa{background:var(--gold-pale);border:0.5px solid var(--border-gold);border-radius:8px;padding:.6rem .85rem;margin-bottom:.75rem;font-size:13px;font-style:italic;font-family:'Cormorant Garamond',serif;color:var(--gold);line-height:1.6;}
+.detail-point{font-size:14px;line-height:1.7;color:var(--text-body);padding:.3rem 0 .3rem 1rem;border-left:2px solid var(--gold-light);margin-bottom:.3rem;}
+.q-wrap{margin-top:.75rem;}
+.q-row{display:flex;align-items:center;cursor:pointer;border:1px solid var(--border);border-radius:10px;background:var(--ivory);transition:border-color .15s;}
+.q-row:hover{border-color:var(--border-gold);}
+.q-row.open{border-color:var(--indigo-mid);border-bottom-left-radius:0;border-bottom-right-radius:0;}
+.q-info{flex:1;padding:.8rem 1rem;}
+.q-title{font-size:14px;font-weight:500;color:var(--text-main);}
+.q-sub{font-size:11px;color:var(--text-muted);font-style:italic;font-family:'Cormorant Garamond',serif;margin-top:.2rem;}
+.q-arrow{width:32px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:18px;transition:transform .2s;}
+.q-row.open .q-arrow{transform:rotate(90deg);color:var(--indigo-mid);}
+.q-detail{border:1px solid var(--indigo-mid);border-top:none;border-bottom-left-radius:10px;border-bottom-right-radius:10px;background:#fff;display:none;}
+.q-detail.open{display:block;}
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:.75rem;}
+.q-item{background:var(--ivory);border:0.5px solid var(--border);border-radius:7px;padding:.5rem .7rem;}
+.q-num{font-size:11px;color:var(--gold);font-weight:500;display:block;margin-bottom:.15rem;}
+.q-name{font-size:13px;font-weight:500;color:var(--text-main);display:block;margin-bottom:.15rem;}
+.q-def{font-size:12px;color:var(--text-muted);line-height:1.45;}
+
+/* ── STUDY TAB ── */
+.vnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem;}
+.vn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:none;font-size:12px;font-family:'Jost',sans-serif;color:var(--text-muted);cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;font-weight:500;}
+.vn.active{background:var(--indigo-mid);color:#fff;border-color:var(--indigo-mid);}
+.vn.done{border-color:var(--gold);color:var(--gold);}
+.study-card{background:var(--ivory);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;}
+.lbl{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;}
+.verse-head{display:flex;align-items:baseline;gap:.75rem;margin-bottom:.85rem;}
+.vbig{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:400;color:var(--indigo-pale);line-height:1;}
+.vsec{font-size:12px;color:var(--text-muted);font-style:italic;font-family:'Cormorant Garamond',serif;}
+.translation{font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.75;color:var(--text-main);font-style:italic;margin-bottom:1rem;padding-bottom:1rem;border-bottom:0.5px solid var(--border);}
+.elbl{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.35rem;}
+.essence{font-size:15px;line-height:1.8;color:var(--text-body);}
+.essence p{margin-bottom:.65rem;}
+.essence p:last-child{margin-bottom:0;}
+.terms{display:flex;flex-wrap:wrap;gap:7px;margin-top:.85rem;}
+.term{background:var(--gold-pale);border:0.5px solid var(--border-gold);border-radius:20px;padding:3px 12px;font-size:12px;color:var(--gold);font-family:'Cormorant Garamond',serif;font-style:italic;}
+.navrow{display:flex;justify-content:space-between;margin-top:.5rem;}
+.nbtn{padding:.5rem 1.25rem;background:none;border:1.5px solid var(--indigo-mid);color:var(--indigo-mid);border-radius:8px;font-size:13px;font-family:'Jost',sans-serif;font-weight:500;cursor:pointer;transition:all .15s;}
+.nbtn:hover{background:var(--indigo-mid);color:#fff;}
+
+/* ── RECALL TAB ── */
+.mode-wrap{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.4rem;}
+.mode-btn{padding:.85rem .6rem;border:1px solid var(--border);border-radius:10px;background:var(--ivory);cursor:pointer;text-align:center;transition:all .15s;}
+.mode-btn:hover{border-color:var(--gold);}
+.mode-btn.active{border-color:var(--indigo-mid);background:var(--indigo-pale);}
+.mode-btn.disabled{opacity:.4;pointer-events:none;}
+.mode-title{font-size:15px;font-weight:500;color:var(--text-main);display:block;}
+.mode-sub{font-size:12px;color:var(--text-muted);display:block;margin-top:.25rem;}
+.mode-btn.active .mode-title{color:var(--indigo-mid);}
+.stats-bar{display:flex;gap:.5rem;margin-bottom:1.25rem;}
+.stat{flex:1;border-radius:8px;padding:.6rem .4rem;text-align:center;border:1px solid transparent;}
+.stat-n{font-size:22px;font-weight:500;display:block;line-height:1;}
+.stat-l{font-size:12px;font-weight:500;display:block;margin-top:.25rem;}
+.stat.knew{background:var(--green-bg);color:var(--green);border-color:#a0d9b8;}
+.stat.partial{background:var(--amber-bg);color:var(--amber);border-color:#f0c070;}
+.stat.missed{background:var(--red-bg);color:var(--red);border-color:#f0a0a0;}
+.stat.unseen{background:var(--indigo-pale);color:var(--indigo-mid);border-color:#c0bce8;}
+.prog-wrap{margin-bottom:1.25rem;}
+.prog-bar{height:6px;background:#ddd;border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--gold);border-radius:3px;transition:width .3s;}
+.prog-label{font-size:13px;color:var(--text-muted);margin-top:.4rem;text-align:right;font-weight:500;}
+.card-box{border-radius:16px;padding:2rem;margin-bottom:1.25rem;min-height:260px;display:flex;flex-direction:column;border:1.5px solid var(--border);cursor:pointer;}
+.card-front-box{background:var(--ivory);}
+.card-back-box{background:#fff;border-color:var(--indigo-mid);}
+.card-sec{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;}
+.card-type{font-size:12px;color:var(--text-muted);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.85rem;font-weight:500;}
+.card-q{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;color:var(--text-main);line-height:1.4;flex:1;}
+.card-hint{font-size:14px;color:var(--text-muted);font-style:italic;font-family:'Cormorant Garamond',serif;margin-top:1rem;font-weight:500;}
+.card-num{font-size:13px;color:var(--text-muted);margin-top:.75rem;text-align:right;font-weight:500;}
+.card-bt{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;color:var(--indigo-mid);margin-bottom:.75rem;font-style:italic;}
+.card-ans{font-size:17px;line-height:1.9;color:var(--text-body);flex:1;}
+.nav-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.75rem;}
+.nav-btn{padding:.8rem;border-radius:10px;font-size:16px;font-family:'Jost',sans-serif;cursor:pointer;font-weight:500;border:2px solid var(--indigo-mid);background:#fff;color:var(--indigo-mid);}
+.nav-btn:hover{background:var(--indigo-mid);color:#fff;}
+.nav-btn:disabled{opacity:.35;cursor:default;border-color:#aaa;color:#aaa;}
+.nav-btn:disabled:hover{background:#fff;color:#aaa;}
+.rating-label{font-size:15px;color:var(--text-body);text-align:center;margin-bottom:.6rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;}
+.rating-wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin-bottom:.75rem;}
+.r-btn{padding:.85rem .2rem;border:none;border-radius:10px;font-size:15px;font-family:'Jost',sans-serif;cursor:pointer;font-weight:500;}
+.r-knew{background:var(--green-bg);color:var(--green);}
+.r-partial{background:var(--amber-bg);color:var(--amber);}
+.r-missed{background:var(--red-bg);color:var(--red);}
+.r-btn:hover{filter:brightness(.92);}
+.start-btn{width:100%;padding:.9rem;background:var(--indigo-mid);color:#fff;border:none;border-radius:10px;font-size:17px;font-family:'Jost',sans-serif;cursor:pointer;font-weight:500;margin-bottom:.6rem;}
+.start-btn:hover{background:var(--indigo);}
+.reset-btn{width:100%;padding:.65rem;background:#fff;border:1.5px solid #999;border-radius:10px;font-size:14px;font-family:'Jost',sans-serif;cursor:pointer;color:#555;font-weight:500;}
+.reset-btn:hover{border-color:#333;color:#222;}
+.summary{background:var(--ivory);border:1.5px solid var(--border);border-radius:16px;padding:2rem;text-align:center;}
+.sum-title{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--text-main);margin-bottom:.4rem;}
+.sum-sub{font-size:15px;color:var(--text-muted);margin-bottom:1.5rem;font-weight:500;}
+.sum-stats{display:flex;gap:.5rem;margin-bottom:1.5rem;}
+.sum-stat{flex:1;border-radius:10px;padding:.85rem .4rem;text-align:center;border:1px solid transparent;}
+.sum-n{font-size:32px;font-weight:500;display:block;line-height:1;}
+.sum-l{font-size:12px;font-weight:500;display:block;margin-top:.3rem;}
+.sum-actions{display:flex;flex-direction:column;gap:.6rem;}
+.sum-btn{padding:.8rem;border-radius:10px;font-size:16px;font-family:'Jost',sans-serif;cursor:pointer;font-weight:500;width:100%;}
+.sum-primary{background:var(--indigo-mid);color:#fff;border:none;}
+.sum-primary:hover{background:var(--indigo);}
+.sum-secondary{background:#fff;border:2px solid var(--indigo-mid)!important;color:var(--indigo-mid);}
+.sum-secondary:hover{background:var(--indigo-pale);}
+.sum-weak{background:var(--red-bg);color:var(--red);border:none;}
+.sum-weak:hover{filter:brightness(.92);}
+
+/* ── REFLECT TAB ── */
+.reflect-card{background:var(--ivory);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;}
+.prompt-text{font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.7;color:var(--text-main);margin-bottom:1rem;}
+.reflect-area{width:100%;min-height:110px;border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;font-family:'Jost',sans-serif;font-size:15px;line-height:1.7;color:var(--text-body);background:#fff;resize:vertical;outline:none;}
+.reflect-area:focus{border-color:var(--gold);}
+.save-btn{margin-top:.65rem;padding:.55rem 1.25rem;background:none;border:1.5px solid var(--indigo-mid);color:var(--indigo-mid);border-radius:8px;font-size:14px;font-family:'Jost',sans-serif;font-weight:500;cursor:pointer;transition:all .15s;}
+.save-btn:hover{background:var(--indigo-mid);color:#fff;}
+.saved-msg{font-size:12px;color:var(--gold);margin-top:.4rem;display:none;}
+.saved-date{font-size:12px;color:var(--text-muted);margin-top:.5rem;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hdr">
+    <div class="hdr-eye">Bhagavad Gītā · Chapter 13</div>
+    <div class="hdr-title">Kṣetra-Kṣetrajña Vibhāga Yoga</div>
+    <div class="hdr-sub">Nature, the Enjoyer, and Consciousness · Verses 1–12</div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('structure')">Structure</button>
+    <button class="tab" onclick="showTab('study')">Study</button>
+    <button class="tab" onclick="showTab('recall')">Recall</button>
+    <button class="tab" onclick="showTab('reflect')">Reflect</button>
+  </div>
+  <div id="tab-structure"></div>
+  <div id="tab-study" style="display:none"></div>
+  <div id="tab-recall" style="display:none"></div>
+  <div id="tab-reflect" style="display:none"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════
+
+const SECTIONS=[
+  {num:'I',title:'Arjuna\'s six questions · The field and its knower defined',sub:'Kṛṣṇa explains kṣetra and kṣetrajña',verses:'13.1–13.7',
+   pa:'Understanding reality means knowing matter, the spirit soul and the Supreme Lord in their proper perspective.',
+   points:['Arjuna asks 6 questions: prakṛti, puruṣa, kṣetra, kṣetrajña, jñāna, jñeyam','Body = kṣetra (field) — the place where the conditioned soul engages within its allotted sphere','Soul = kṣetrajña — the knower of its own field','Kṛṣṇa as Supersoul = the second kṣetrajña — knower of ALL fields simultaneously','Knowledge (jñāna) = understanding the field AND both its knowers','The field has 24 components: 5 elements, 5 sense objects, 11 senses, intelligence, ego, unmanifested (pradhāna)','6 changes of the body (vikāras): birth, growth, maintenance, by-products, decay, death']},
+  {num:'II',title:'The 20 qualities of knowledge · Process of liberation',sub:'How the kṣetrajña disentangles from the body',verses:'13.8–13.12',
+   pa:'Since the Lord reveals true knowledge to the heart of deserving persons, the real method of acquiring knowledge is cultivation of saintly character, headed by humility.',
+   points:['20 qualities are the real process of acquiring knowledge — they liberate the jīva from the field','Most important: unalloyed devotional service (Text 13.11) — all other 19 flow from this one','Humility is the beginning — without it no knowledge can enter','Accepting a spiritual master is essential even for one on the path of devotion','Test of progress: judge by these qualities — humility, pridelessness, etc.','Ignorance = anything speculated beyond these items','4 practical anchors: chant Hare Kṛṣṇa, honor prasādam, study Bhāgavatam, deity worship']},
+  {num:'III',title:'The object of knowledge (jñeyam)',sub:'Soul and Supersoul as the knowable',verses:'13.13–13.19',
+   pa:'Only devotees can understand the field, the process of knowledge, and both the soul and Supersoul.',
+   points:['Soul (living entity) is the first knowable — eternal, without birth or death (anādi)','Supersoul is the ultimate object of knowledge','10 characteristics of Supersoul: all-pervading, transcendental, source of all senses yet without material senses, unattached, outside and inside all beings, subtle, undivided, maintainer and devourer, source of all light, situated in every heart','Science of knowledge (vijñāna) = knower + knowable + process of knowing as one integrated understanding','Monists say these three ultimately become one — devotees do not agree']},
+  {num:'IV',title:'Prakṛti, puruṣa and their union',sub:'How the soul becomes bound and how it is freed',verses:'13.20–13.26',
+   pa:'Conditioned souls desire to control and enjoy matter — this binds them to material nature. Understanding this leads towards liberation.',
+   points:['Prakṛti and living entities are both beginningless (anādi)','Material nature causes all material changes; living entity causes its own suffering by identifying with prakṛti','Soul falls due to desire to lord it over material nature','Supersoul accompanies the soul in every body — as overseer, permitter, maintainer, real friend','Liberation comes from understanding prakṛti, puruṣa and their interaction','Other paths to liberation: jñāna, aṣṭāṅga-yoga, and karma-yoga (13.25–13.26)']},
+  {num:'V',title:'Jñāna-cakṣu — the vision of knowledge',sub:'Seeing the distinction between body, soul and Supersoul',verses:'13.27–13.35',
+   pa:'',
+   points:['Those who see the distinction between body, its owner and the Supersoul attain the Supreme goal','The one Supreme Soul dwells equally in all bodies — those who truly see this, see','This vision leads to liberation from the cycle of birth and death (13.35)']}
+];
+
+const QUALITIES=[
+  ['Humility','Not anxious to be honored by others'],
+  ['Pridelessness','Not advertising oneself as religious or seeking followers'],
+  ['Nonviolence','Not putting others into distress; distributing real spiritual knowledge'],
+  ['Tolerance','Bearing insult and dishonor — like Prahlāda Mahārāja'],
+  ['Simplicity','Disclosing real truth even to an enemy; no diplomacy'],
+  ['Approaching a spiritual master','With all humility and service; his blessings make all principles easier'],
+  ['Cleanliness','External (bathing) and internal (chanting)'],
+  ['Steadiness','Determined to make progress; rejecting what is unfavorable'],
+  ['Self-control','Engage senses only to keep the body fit for devotional service'],
+  ['Renunciation of sense objects','Cater only to what keeps the body fit for devotion'],
+  ['Absence of false ego','Reject "I am this body"; accept "I am servant of Kṛṣṇa"'],
+  ['Perception of evils of birth/death/disease','Without a pessimistic view of material life, no impetus for spiritual advancement'],
+  ['Detachment','Affection is natural; renounce what is unfavorable to spiritual advancement'],
+  ['No entanglement with family','Arjuna asked to renounce family connections for Kṛṣṇa\'s sake'],
+  ['Even-mindedness','Not elated or distressed at material gain or loss'],
+  ['Unalloyed devotional service ★','Most important — all other 19 qualities flow from this one'],
+  ['Aspiring to live in solitude','Not desiring to mix with materialistic people'],
+  ['Detachment from general masses','Living in association of devotees'],
+  ['Accepting importance of self-realization','Give up wasteful activities; time is precious'],
+  ['Philosophical search for Absolute Truth','Research into the nature of the soul; reject useless speculation']
+];
+
+const VERSES=[
+{id:'1-2',label:'Texts 1–2',section:'Arjuna\'s six questions & the field defined',
+translation:'Arjuna said: O my dear Kṛṣṇa, I wish to know about prakṛti [nature], puruṣa [the enjoyer], and the field and the knower of the field, and of knowledge and the object of knowledge. The Supreme Personality of Godhead said: This body, O son of Kuntī, is called the field, and one who knows this body is called the knower of the field.',
+essence:`<p>Arjuna opens Chapter 13 with six precise questions — prakṛti, puruṣa, kṣetra, kṣetrajña, jñāna, and jñeyam. These form the entire philosophical architecture Kṛṣṇa will spend this chapter answering. The very act of asking reveals that Arjuna has reached a stage where he wants to understand the <em>structure of reality</em>, not just receive instructions for action.</p><p>Kṛṣṇa's first answer is breathtaking in its simplicity: this body is the field. Not a prison, not an enemy — a <em>field</em>, a place where the soul engages, plants, and harvests. The body changes from childhood to old age, yet the knower — the one who says "I was a child, I am now old" — remains the same throughout. That persistent witness is the kṣetrajña.</p><p>This distinction is the entry point into all of Vedic philosophy: you are not what you experience — you are the one who experiences it.</p>`,
+terms:['prakṛti — material nature','puruṣa — the enjoyer of matter','kṣetra — the field (body)','kṣetrajña — the knower of the field'],
+prompt:'The body is described as a "field" — a place of activity, not your identity. Today, watch one moment when your body or mind pulls you strongly — hunger, irritation, fatigue, pride. Can you observe it as a field-event rather than as "you"? Write what you notice.'},
+
+{id:'3',label:'Text 3',section:'Kṛṣṇa as the supreme knower of all fields',
+translation:'O scion of Bharata, you should understand that I am also the knower in all bodies, and to understand this body and its knower is called knowledge. That is My opinion.',
+essence:`<p>Kṛṣṇa does not merely confirm the individual soul as knower — He declares Himself to be the <em>second knower</em> present within every body simultaneously. The individual soul knows one field; Kṛṣṇa as Paramātmā knows all fields at once. Prabhupāda uses the analogy of the citizen who owns one plot and the king who owns every plot in the kingdom.</p><p>The word <em>ca</em> (also) is critical — it indicates Kṛṣṇa is present as Supersoul in every body while the atomic soul is present only in its own. To equate them is to equate the potent with the impotent. One is fallible, conditioned, subordinate; the other is infallible, omniscient, supreme.</p><p>Then Kṛṣṇa redefines knowledge itself: jñāna is a clear perception of three distinct realities — the field, the individual knower, and the Supreme Knower. Understand the difference between the painting, the painter, and the easel. Confuse these and all subsequent understanding will be distorted.</p>`,
+terms:['Paramātmā — the Supersoul, supreme knower in all bodies','ca — "also", indicating Kṛṣṇa\'s simultaneous presence everywhere','jñāna — defined here as knowing the field and both its knowers'],
+prompt:'Kṛṣṇa says He is present as the knower within every body you met today. Choose one person you interacted with. What would change in how you saw that interaction if you truly perceived Kṛṣṇa present within them as the Supersoul?'},
+
+{id:'4',label:'Text 4',section:'Kṛṣṇa proposes to describe five aspects of the field',
+translation:'Now please hear My brief description of this field of activity and how it is constituted, what its changes are, whence it is produced, who that knower of the field of activities is, and what his influences are.',
+essence:`<p>Kṛṣṇa is about to give a systematic map — five specific things: (1) how the body is constituted, (2) what changes it undergoes, (3) how and where it is produced, (4) who the knower truly is, and (5) what the knower's influences are. This is philosophical teaching at its most methodical.</p><p>The critical instruction in the purport is deceptively simple: <em>just understand this Bhagavad-gītā as per the description given by the Supreme Personality of Godhead.</em> Do not speculate. Do not impose your own interpretation. Prabhupāda's caution is sharp — do not conclude that the Supersoul present in every body is identical to the individual soul. That error will corrupt everything that follows.</p><p>This verse is a threshold. Before crossing it, Kṛṣṇa asks us to bring full attention and submission. What follows is not poetry — it is a precise anatomy of the reality we are living inside.</p>`,
+terms:['vikāra — the six changes of the body','yataś ca — "from where it comes", the origin of the field'],
+prompt:'Kṛṣṇa is about to map the field precisely. Before reading further, write your own rough inventory: what do you consider to be "you" — body, thoughts, feelings, memories, roles? Be honest. Then note which of these you would find hardest to let go of.'},
+
+{id:'5',label:'Text 5',section:'The field described by sages and Vedānta-sūtra',
+translation:'That knowledge of the field of activities and of the knower of activities is described by various sages in various Vedic writings. It is especially presented in Vedānta-sūtra with all reasoning as to cause and effect.',
+essence:`<p>Kṛṣṇa grounds His teaching in a lineage — citing the great sages, particularly Vyāsadeva's Vedānta-sūtra. This is not speculative philosophy; it is śruti-based, transmitted through paramparā. Parāśara Muni writes: we — you, I, and all living entities — are transcendental, although fallen into the three modes according to karma.</p><p>Prabhupāda also presents the five stages of Brahman realization from the Taittirīya Upaniṣad and maps them precisely onto kṣetra and kṣetrajña: the gross body (annamaya, prāṇamaya), the subtle body (jñānamaya), the individual soul (vijñānamaya), and the Supreme Soul — full of bliss — (ānandamaya). Perfection is when the living entity dovetails into the ānandamaya nature of the Lord.</p>`,
+terms:['Vedānta-sūtra — Vyāsadeva\'s systematic presentation','5 stages: annamaya → prāṇamaya → jñānamaya → vijñānamaya → ānandamaya','ānandamaya — the all-blissful Supreme, ultimate object of realization'],
+prompt:'The knowledge of the field has been held and transmitted across millennia through an unbroken line of sages. You are receiving it now through Prabhupāda\'s paramparā. How does this change — if at all — how you receive it? Does it deepen your faith or feel abstract?'},
+
+{id:'6-7',label:'Texts 6–7',section:'Complete inventory of the field — 24 elements',
+translation:'The five great elements, false ego, intelligence, the unmanifested, the ten senses and the mind, the five sense objects, desire, hatred, happiness, distress, the aggregate, the life symptoms, and convictions – all these are considered, in summary, to be the field of activities and its interactions.',
+essence:`<p>Here is the complete anatomical map of the kṣetra — 24 components. Five great elements. Five sense objects. Eleven senses including the mind. Intelligence and false ego. The unmanifested pradhāna. And then the interactions: desire, hatred, happiness, distress, life symptoms, convictions.</p><p>What is extraordinary is what this list includes — not just the gross body, but your desires, your aversions, your happiness, your very sense of conviction. All of these belong to the <em>field</em>. All of these are matter, not consciousness. The one who observes all of these arising and passing — that alone is you.</p><p>Prabhupāda explains the cascade: the five great elements are a gross representation of false ego, which represents the primal stage of materialistic conception (tamasa-buddhi), which in turn represents the unmanifested three modes — pradhāna. The entire material creation cascades from one source: the moment consciousness identifies itself as matter.</p>`,
+terms:['pañca mahābhūta — five great elements','ahaṅkāra — false ego','pradhāna — unmanifested three modes, root of the entire field','24 total components of the field','6 vikāras — birth, growth, maintenance, by-products, decay, death'],
+prompt:'Look slowly at this list: elements, false ego, intelligence, mind, senses, desire, hatred, pleasure, pain. All of it is the "field" — not you. Which item do you most strongly and daily identify as "yourself"? What would it mean in your actual life to see that as the field, not the knower?'},
+
+{id:'8-12',label:'Texts 8–12',section:'The 20 qualities of knowledge',
+translation:'Humility; pridelessness; nonviolence; tolerance; simplicity; approaching a bona fide spiritual master; cleanliness; steadiness; self-control; renunciation of the objects of sense gratification; absence of false ego; the perception of the evil of birth, death, old age and disease; detachment; freedom from entanglement with children, wife, home and the rest; even-mindedness amid pleasant and unpleasant events; constant and unalloyed devotion to Me; aspiring to live in a solitary place; detachment from the general mass of people; accepting the importance of self-realization; and philosophical search for the Absolute Truth – all these I declare to be knowledge, and besides this whatever there may be is ignorance.',
+essence:`<p>This is perhaps the most radical redefinition in the Bhagavad-gītā. Kṛṣṇa does not define jñāna as the content of what you know — He defines it as the quality of who you are becoming. Twenty qualities. Humility first, unalloyed devotion to Him at the center (item 16), philosophical inquiry last. This is a portrait of a person who is genuinely knowing.</p><p>Prabhupāda makes a crucial clarification: a less intelligent person might mistake these qualities as "interactions of the field." But these qualities are precisely what <em>liberates</em> the jīva from the body. They belong to the kṣetrajña's journey out of the field, not to the field itself.</p><p>The most important quality is item 16 — unalloyed devotional service (ananya-bhakti). If one takes to full Kṛṣṇa consciousness, all the other 19 qualities are automatically developed. Devotion is not one item among twenty; it is the seed from which all others grow. Humility is the door — without it, the vessel is already full of the desire to be honored, to compete with God. That competition, Prabhupāda says plainly, will only bring frustration.</p>`,
+terms:['amānitvam — humility; the beginning and the door','ananya-bhakti — unalloyed devotion; the most important, from which all others flow','20 qualities = jñāna itself, not preparation for jñāna'],
+prompt:'Of the 20 qualities, which one feels most alive in your practice right now — and which one feels most distant or uncomfortable? Be honest, not aspirational. What does the gap between the two tell you about where your sādhana actually is?'}
+];
+
+const CARDS=[
+{id:1,s:'Section 1 — Terms',t:'Term',q:'Kṣetra',bt:'kṣetra',a:'The field — the body, gross and subtle, in which the conditioned soul engages within its allotted sphere of activity. It is matter, not consciousness. Temporary and changing, it undergoes six modifications (vikāras) and is ultimately not the self.'},
+{id:2,s:'Section 1 — Terms',t:'Term',q:'Kṣetrajña',bt:'kṣetrajña',a:'The knower of the field — the individual soul, the conscious witness that observes the body and all its activities. The body changes from childhood to old age; the kṣetrajña remains the same throughout. You are not what you experience — you are the one who experiences it.'},
+{id:3,s:'Section 1 — Terms',t:'Term',q:'Paramātmā',bt:'paramātmā',a:'The Supersoul — Kṛṣṇa as the supreme kṣetrajña present simultaneously in every body. The individual soul knows one field; Paramātmā knows all fields at once. He is the supreme proprietor, infallible controller, and original knower of all bodies.'},
+{id:4,s:'Section 1 — Terms',t:'Term',q:'Prakṛti',bt:'prakṛti',a:'Material nature — one of Arjuna\'s six questions. The field of activity itself; the cause of all material changes and effects. Eternal, but always transforming. It is Brahman understood as the field. The living entity falls into it due to the desire to lord it over matter.'},
+{id:5,s:'Section 1 — Terms',t:'Term',q:'Puruṣa',bt:'puruṣa',a:'The enjoyer of matter — one of Arjuna\'s six questions. The conditioned living entity is puruṣa in the sense of trying to enjoy prakṛti. But the Supreme Lord is the factual puruṣa — the real and original enjoyer and controller.'},
+{id:6,s:'Section 1 — Terms',t:'Term',q:'Pradhāna',bt:'pradhāna',a:'The unmanifested three modes of material nature — the primordial root of the entire field. The cascade: tamasa-buddhi → ahaṅkāra → pañca mahābhūta → the full 24 components. The entire material creation flows from this single source.'},
+{id:7,s:'Section 1 — Terms',t:'Term',q:'Vikāra',bt:'vikāra',a:'Modification or change. The six vikāras of every material body: (1) takes birth, (2) grows, (3) maintains, (4) produces by-products, (5) decays, (6) dies. Every material thing follows this arc. The kṣetrajña undergoes none of these six changes.'},
+{id:8,s:'Section 1 — Terms',t:'Term',q:'Pañca mahābhūta',bt:'pañca mahābhūta',a:'The five great elements — earth, water, fire, air, and ether. They form the gross physical foundation of the kṣetra and are themselves a gross representation of false ego (ahaṅkāra).'},
+{id:9,s:'Section 1 — Terms',t:'Term',q:'Pañca tanmātra',bt:'pañca tanmātra',a:'The five sense objects — form (rūpa), taste (rasa), smell (gandha), sound (śabda), touch (sparśa). They are what the five knowledge senses perceive and are among the 24 components of the kṣetra.'},
+{id:10,s:'Section 1 — Terms',t:'Term',q:'Ahaṅkāra',bt:'ahaṅkāra',a:'False ego — the materialistic identification of the self with the body and its designations. "I am this body, this mind, this role." Part of the kṣetra. Prabhupāda: one must reject "I am this body, mind etc." and accept "I am a servant of Kṛṣṇa."'},
+{id:11,s:'Section 1 — Terms',t:'Term',q:'Buddhi',bt:'buddhi',a:'Intelligence — the faculty of discrimination and decision-making. Part of the subtle body and thus part of the kṣetra. Tamasa-buddhi (intelligence in ignorance) is the primal stage that gives rise to false ego, which gives rise to the five great elements.'},
+{id:12,s:'Section 1 — Terms',t:'Term',q:'Manas',bt:'manas',a:'Mind — the eleventh sense, the central faculty that coordinates the ten senses. Part of the kṣetra, not the kṣetrajña. Often mistaken for the self, but it is matter — it arises, fluctuates, and is observable by the real knower.'},
+{id:13,s:'Section 1 — Terms',t:'Term',q:'Ekādaśa indriya',bt:'ekādaśa indriya',a:'The eleven senses — five jñāna-indriya (knowledge senses: eyes, ears, nose, tongue, skin), five karma-indriya (action senses: hands, legs, speech, genitals, anus), and the mind as the eleventh. All eleven belong to the field, not the knower.'},
+{id:14,s:'Section 1 — Terms',t:'Term',q:'Jñāna',bt:'jñāna',a:'Knowledge — radically redefined by Kṛṣṇa in texts 8–12. Not accumulation of information but the 20 qualities of character: humility, nonviolence, devotion etc. These qualities ARE knowledge itself. Everything outside them is ignorance (ajñāna).'},
+{id:15,s:'Section 1 — Terms',t:'Term',q:'Ajñāna',bt:'ajñāna',a:'Ignorance — whatever is beyond the 20 qualities of knowledge listed by Kṛṣṇa. Prabhupāda: "Anything speculated beyond these items of knowledge is nonsense." Not lack of information — but absence of the qualities of genuine knowing.'},
+{id:16,s:'Section 1 — Terms',t:'Term',q:'Jñeyam',bt:'jñeyam',a:'The object of knowledge — one of Arjuna\'s six questions. Kṛṣṇa answers in texts 13–18: the soul and the Supersoul are the real objects to be known. The Supersoul is the ultimate jñeyam — knowing whom ends the cycle of birth and death.'},
+{id:17,s:'Section 1 — Terms',t:'Term',q:'Vijñāna',bt:'vijñāna',a:'The science of knowledge — the integrated understanding of knower + knowable + process of knowing as one whole. Prabhupāda: most fully understood only by devotees (mad-bhakta). Monists claim the three ultimately become one; devotees do not agree.'},
+{id:18,s:'Section 1 — Terms',t:'Term',q:'Amānitvam',bt:'amānitvam',a:'Humility — the first and foundational quality of knowledge. Not being anxious to receive honor from others. Prabhupāda: humility is the beginning. Without it the vessel is already full and nothing new can enter. Anyone who wants to compete with God will only be frustrated.'},
+{id:19,s:'Section 1 — Terms',t:'Term',q:'Ananya-bhakti',bt:'ananya-bhakti',a:'Unalloyed devotional service to Kṛṣṇa — item 16 of the 20 qualities and the most important of all. Prabhupāda: if one takes to full Kṛṣṇa consciousness, all the other 19 qualities are automatically developed. It is the seed from which all others grow.'},
+{id:20,s:'Section 1 — Terms',t:'Term',q:'Ārjavam',bt:'ārjavam',a:'Simplicity — item 5 of the 20 qualities. Disclosing the real truth even to an enemy, without diplomacy. So straightforward that one reveals truth regardless of how it will be received. No calculation, no management of impressions.'},
+{id:21,s:'Section 1 — Terms',t:'Term',q:'Annamaya',bt:'annamaya',a:'The first stage of Brahman realization (Taittirīya Upaniṣad) — realization through food and the gross body. The most elementary stage. Maps onto kṣetra — gross body.'},
+{id:22,s:'Section 1 — Terms',t:'Term',q:'Prāṇamaya',bt:'prāṇamaya',a:'The second stage of Brahman realization — realization through life symptoms. One seeks to preserve life itself as the highest value. Maps onto kṣetra — gross body.'},
+{id:23,s:'Section 1 — Terms',t:'Term',q:'Jñānamaya',bt:'jñānamaya',a:'The third stage of Brahman realization — realization through mind, thinking, feeling, and willing. Maps onto kṣetra — subtle body.'},
+{id:24,s:'Section 1 — Terms',t:'Term',q:'Vijñānamaya',bt:'vijñānamaya',a:'The fourth stage of Brahman realization — realizing the self as distinct from the field. The soul itself becomes the object of realization. Maps onto kṣetrajña — individual soul level.'},
+{id:25,s:'Section 1 — Terms',t:'Term',q:'Ānandamaya',bt:'ānandamaya',a:'The fifth and supreme stage of Brahman realization — the all-blissful nature of the Supreme Lord Himself. Perfection is when the living entity dovetails into this bliss through devotional service. Maps onto kṣetrajña — Supreme Soul level.'},
+{id:26,s:'Section 1 — Terms',t:'Term',q:'Ca',bt:'ca — "also"',a:'The Sanskrit word "also" — critical in Text 13.3: "I am also the knower in all bodies." This word indicates Kṛṣṇa is present as Supersoul in every single body simultaneously, while the atomic soul is present only in its own individual body.'},
+{id:27,s:'Section 1 — Terms',t:'Term',q:'Anādi',bt:'anādi',a:'Beginningless — both prakṛti (material nature) and the living entities are anādi. No history of the date of the jīva\'s first manifestation is available. Material nature is eternal though its specific manifestations are temporary.'},
+{id:28,s:'Section 1 — Terms',t:'Term',q:'Tamasa-buddhi',bt:'tamasa-buddhi',a:'Intelligence in ignorance — the primal materialistic conception. The root of the cascade: tamasa-buddhi → ahaṅkāra → pañca mahābhūta → 24 components. It begins the moment consciousness identifies itself as matter.'},
+{id:29,s:'Section 1 — Terms',t:'Term',q:'Hṛṣīkeśa',bt:'hṛṣīkeśa',a:'Master of the senses — one of Kṛṣṇa\'s names. He is the supreme and original controller of all senses. The individual soul is only the secondary controller of its own senses. The Supersoul has transcendental senses; the living entity has material senses derived from Him.'},
+{id:30,s:'Section 1 — Terms',t:'Term',q:'Chandobhiḥ',bt:'chandobhiḥ',a:'Various Vedic literatures — used in Text 13.5 indicating the knowledge of the field is described across all śruti. References texts like the Taittirīya Upaniṣad (branch of Yajur Veda) which describes the five stages of Brahman realization.'},
+{id:31,s:'Section 2 — The 20 Qualities',t:'Quality 1 of 20',q:'Amānitvam',bt:'amānitvam — humility',a:'Not being anxious to receive honor from others. Prabhupāda: humility is the beginning of all knowledge. Anyone who wants to compete with God and still advance will only be frustrated. The only door into genuine knowledge is to become genuinely small.'},
+{id:32,s:'Section 2 — The 20 Qualities',t:'Quality 2 of 20',q:'Adambhitvam',bt:'adambhitvam — pridelessness',a:'Not advertising oneself as religious or entering into a group not actually following principles and wanting to advertise as a religious mentor. Not seeking followers or fame through spiritual identity.'},
+{id:33,s:'Section 2 — The 20 Qualities',t:'Quality 3 of 20',q:'Ahiṁsā',bt:'ahiṁsā — nonviolence',a:'Not putting others into distress by body, mind, or words. Prabhupāda\'s striking point: unless one elevates another to spiritual knowledge, one is practicing violence. Real nonviolence means distributing real spiritual knowledge.'},
+{id:34,s:'Section 2 — The 20 Qualities',t:'Quality 4 of 20',q:'Kṣāntiḥ',bt:'kṣāntiḥ — tolerance',a:'Being practiced to bear insult and dishonor from others without retaliating. The model: Prahlāda Mahārāja — who bore the greatest torments from his own father while remaining fixed in devotion throughout.'},
+{id:35,s:'Section 2 — The 20 Qualities',t:'Quality 5 of 20',q:'Ārjavam',bt:'ārjavam — simplicity',a:'So straightforward that one discloses the real truth even to an enemy, without diplomacy. No calculation about how the truth will be received. Truth is spoken regardless of social consequence.'},
+{id:36,s:'Section 2 — The 20 Qualities',t:'Quality 6 of 20',q:'Ācārya-upāsanam',bt:'ācārya-upāsanam — approaching a spiritual master',a:'Approaching a bona fide spiritual master with all humility and service. If he bestows his blessings, it becomes easier to follow all the regulative principles and one immediately advances. Essential even for one already on the path of devotion.'},
+{id:37,s:'Section 2 — The 20 Qualities',t:'Quality 7 of 20',q:'Śaucam',bt:'śaucam — cleanliness',a:'External cleanliness (bathing the body) and internal cleanliness (chanting the holy name). Both are required. External without internal is insufficient for genuine knowledge.'},
+{id:38,s:'Section 2 — The 20 Qualities',t:'Quality 8 of 20',q:'Sthairyam',bt:'sthairyam — steadiness',a:'Determined to make progress in spiritual life. Rejecting anything unfavorable to spiritual advancement without wavering. Not allowing obstacles, setbacks or discouragements to deflect one from the path.'},
+{id:39,s:'Section 2 — The 20 Qualities',t:'Quality 9 of 20',q:'Ātma-vinigrahaḥ',bt:'ātma-vinigrahaḥ — self-control',a:'Not catering to unnecessary demands of the senses; catering only to what keeps the body fit for devotional service. How to achieve: engage by systematic regulation — especially chanting Hare Kṛṣṇa and honoring prasādam.'},
+{id:40,s:'Section 2 — The 20 Qualities',t:'Quality 10 of 20',q:'Indriyārtheṣu vairāgyam',bt:'indriyārtheṣu vairāgyam — renunciation of sense objects',a:'Rejecting what is unfavorable for spiritual advancement. The criterion is not austerity for its own sake but keeping the body fit for devotional service. Only that is accepted; everything else is renounced.'},
+{id:41,s:'Section 2 — The 20 Qualities',t:'Quality 11 of 20',q:'Anahaṅkāra',bt:'anahaṅkāra — absence of false ego',a:'Rejecting "I am this body, mind, etc." and accepting "I am a servant of Kṛṣṇa." One must regularly hear about these topics from the proper source and be ready to sacrifice everything for Kṛṣṇa.'},
+{id:42,s:'Section 2 — The 20 Qualities',t:'Quality 12 of 20',q:'Janma-mṛtyu-jarā-vyādhi-duḥkha-doṣānudarśanam',bt:'perception of the evils of birth, death, old age and disease',a:'Seeing clearly the suffering inherent in material existence. Prabhupāda: unless we have a pessimistic view of material life there is no impetus for spiritual advancement. Seeing suffering clearly is what motivates genuine seeking.'},
+{id:43,s:'Section 2 — The 20 Qualities',t:'Quality 13 of 20',q:'Asaktir',bt:'asaktir — detachment',a:'Affection is natural — it is not condemned. But one renounces affection that is unfavorable to spiritual advancement. The model: Arjuna on the battlefield is asked to renounce his family connections for Kṛṣṇa\'s sake.'},
+{id:44,s:'Section 2 — The 20 Qualities',t:'Quality 14 of 20',q:'Anabhiṣvaṅgaḥ',bt:'anabhiṣvaṅgaḥ — freedom from entanglement with family',a:'Freedom from entanglement with children, wife, home and the rest. Not that one abandons family, but that one is not bound by excessive attachment. Family connections do not override Kṛṣṇa\'s instruction.'},
+{id:45,s:'Section 2 — The 20 Qualities',t:'Quality 15 of 20',q:'Nityam sama-cittatvam',bt:'nityam sama-cittatvam — even-mindedness',a:'Not elated at material gain; not distressed at material loss. This even-mindedness is made possible by performing unbreakable devotional service — the evenness comes from being anchored in something beyond material fluctuation.'},
+{id:46,s:'Section 2 — The 20 Qualities',t:'Quality 16 of 20 ★',q:'Mayi cānanya-yogena bhaktiḥ',bt:'mayi cānanya-yogena bhaktiḥ — unalloyed devotional service',a:'Constant and unalloyed devotional service to Kṛṣṇa. THE most important of all 20 qualities. Prabhupāda: if one takes to full Kṛṣṇa consciousness, all the other 19 qualities are automatically developed. Devotion is the seed from which all others grow.'},
+{id:47,s:'Section 2 — The 20 Qualities',t:'Quality 17 of 20',q:'Vivikta-deśa-sevitvam',bt:'vivikta-deśa-sevitvam — aspiring to live in solitude',a:'Aspiring to live in a solitary place. Not desiring to mix with materialistic men. Living in the association of devotees. Solitude means both physical separation from materialistic company and inner solitude of being absorbed in devotional consciousness.'},
+{id:48,s:'Section 2 — The 20 Qualities',t:'Quality 18 of 20',q:'Aratir jana-saṁsadi',bt:'aratir jana-saṁsadi — detachment from general masses',a:'Not desiring to mix with materialistic men; living in the association of devotees. The natural companion to quality 17 — aspiring for solitude and detachment from the general mass work together.'},
+{id:49,s:'Section 2 — The 20 Qualities',t:'Quality 19 of 20',q:'Adhyātma-jñāna-nityatvam',bt:'adhyātma-jñāna-nityatvam — accepting the importance of self-realization',a:'Giving up unnecessary sporting, cinema-going, social activities and other wastage of time. Time spent on what does not serve the soul is time lost. The urgency of self-realization is always pressing.'},
+{id:50,s:'Section 2 — The 20 Qualities',t:'Quality 20 of 20',q:'Tattva-jñānārtha-darśanam',bt:'tattva-jñānārtha-darśanam — philosophical search for the Absolute Truth',a:'Rejecting useless research into topics like sense gratification. Researching instead into the nature of the soul by philosophical discretion. The entire Bhagavad-gītā is the fruit of this quality.'},
+{id:51,s:'Section 3 — Analogies & Distinctions',t:'Analogy',q:'The field and the farmer',bt:'kṣetra analogy',a:'The body is the kṣetra (field); the soul is the one who works within it. Just as a farmer engages in a field without being the field itself, the soul engages in the body without being the body. The field is the place of activity; the farmer is the one who acts and knows.'},
+{id:52,s:'Section 3 — Analogies & Distinctions',t:'Analogy',q:'The citizen and the king',bt:'citizen-king analogy',a:'The individual soul is like a citizen who owns one plot of land (one body). Kṛṣṇa as Paramātmā is like the king who owns every plot in the kingdom (all bodies simultaneously). This explains the difference between the individual kṣetrajña and the supreme kṣetrajña.'},
+{id:53,s:'Section 3 — Analogies & Distinctions',t:'Analogy',q:'The potent and the impotent',bt:'potent-impotent analogy',a:'Equating the individual soul with the Supersoul is like equating the potent with the impotent. One is always fallible, conditioned, and subordinate; the other is always infallible, free, and supreme. This directly refutes the Māyāvāda error of "soul equals Supersoul."'},
+{id:54,s:'Section 3 — Analogies & Distinctions',t:'Analogy',q:'The painter, the painting, and the easel',bt:'painter-painting-easel analogy',a:'Three distinct realities must never be confused: Supersoul (painter — the supreme creator and knower), individual soul (painting — the created, knower of one field), body/field (easel — the material support structure). Confuse any two and all subsequent understanding is distorted.'},
+{id:55,s:'Section 3 — Analogies & Distinctions',t:'Analogy',q:'The rope mistaken for a serpent',bt:'rope-serpent analogy',a:'In darkness a rope can be mistaken for a serpent. Similarly, due to ignorance the individual soul can be mistaken for the Supersoul. Real knowledge (jñāna) is the light that reveals the rope as a rope — showing the soul and Supersoul as eternally distinct.'},
+{id:56,s:'Section 3 — Analogies & Distinctions',t:'Analogy',q:'The sun and its rays',bt:'sun-rays analogy',a:'The Supersoul is all-pervading like the sun diffusing unlimited rays. All living entities from Brahmā to the smallest ant exist within Him. His presence in every body does not mean He is divided — just as the sun is in one place yet everyone everywhere experiences its presence.'},
+{id:57,s:'Section 3 — Analogies & Distinctions',t:'Analogy',q:'The paddy field',bt:'paddy field analogy',a:'From the very first verse of the Gītā — Dhṛtarāṣṭra\'s use of "Dharma-kṣetra, Kuru-kṣetra." Just as a paddy field is cleared of weeds to let the crop grow, in the religious field of Kuru-kṣetra in Kṛṣṇa\'s presence, unwanted elements would be removed. The kṣetra analogy runs from verse 1.1 through chapter 13.'},
+{id:58,s:'Section 3 — Analogies & Distinctions',t:'Analogy',q:'The change of dress',bt:'change of dress analogy',a:'Transmigration from one body to another is like changing clothes (BG 2.22). Driven by attachment and the desire to lord it over matter, the soul moves from body to body. The living entity gets a body according to past desire and activity.'},
+{id:59,s:'Section 3 — Analogies & Distinctions',t:'Distinction',q:'Kṣetra vs. kṣetrajña — key differences',bt:'kṣetra vs. kṣetrajña',a:'Kṣetra: matter · changing · temporary · 6 vikāras · includes gross body, subtle body, ego, mind, senses, desires, pleasures, pains — 24 components total. Kṣetrajña: consciousness · unchanging · eternal · the witness behind all experience. The body changes from childhood to old age; the knower remains the same person throughout.'},
+{id:60,s:'Section 3 — Analogies & Distinctions',t:'Distinction',q:'Individual soul vs. Supersoul as knower',bt:'soul vs. Supersoul',a:'Individual soul: knows one field only · fallible · subordinate · secondary controller · conditioned · atomic. Supersoul: knows all fields simultaneously · infallible · superior · original controller · ever-free · all-pervading. One is like a citizen owning one plot; the other is the king owning all plots.'},
+{id:61,s:'Section 3 — Analogies & Distinctions',t:'Distinction',q:'Jñāna vs. ajñāna — how does Kṛṣṇa define each?',bt:'jñāna vs. ajñāna',a:'Jñāna: the 20 qualities listed in texts 8–12 — humility, nonviolence, devotion etc. These ARE knowledge, not preparation for it. Ajñāna: everything outside these 20 qualities. Prabhupāda: "Anything speculated beyond these items of knowledge is nonsense."'},
+{id:62,s:'Section 3 — Analogies & Distinctions',t:'Distinction',q:'Material senses vs. transcendental senses of the Supersoul',bt:'material vs. transcendental senses',a:'The Supersoul has no materially contaminated senses but has fully transcendental senses. He accepts offerings without material hands. He sees past, present and future without material eyes. He travels throughout the universe without material legs. The individual soul has material senses; the Supersoul is their transcendental source.'},
+{id:63,s:'Section 3 — Analogies & Distinctions',t:'Distinction',q:'The three Brahman conceptions',bt:'three Brahman conceptions',a:'(1) Prakṛti — material nature as Brahman, the field of activities. (2) Jīva — the living entity as Brahman, trying to control the field. (3) Īśvara — the Supreme Lord as Brahman, the controller of both. All three are Brahman but not equal. Confusing them is the root of Māyāvāda error.'},
+{id:64,s:'Section 3 — Analogies & Distinctions',t:'Distinction',q:'The 5 stages of Brahman realization mapped onto kṣetra and kṣetrajña',bt:'5 stages mapped',a:'Kṣetra: annamaya + prāṇamaya (gross body) + jñānamaya (subtle body). Kṣetrajña: vijñānamaya (individual soul) + ānandamaya (Supreme Soul). Perfection = the living entity dovetails into ānandamaya — the blissful nature of the Lord — through devotional service.'},
+{id:65,s:'Section 3 — Analogies & Distinctions',t:'Distinction',q:'Karma, jñāna and aṣṭāṅga as paths — how do they relate to bhakti?',bt:'karma, jñāna, aṣṭāṅga vs. bhakti',a:'Texts 13.25–13.26 mention jñāna-yoga, aṣṭāṅga-yoga, and karma-yoga as paths to liberation alongside bhakti. But without the touch of bhakti, both karma and jñāna are useless. Bhakti in the middle of the Gītā lends value to both. All paths derive their worth from contact with devotion.'}
+];
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+let curTab='structure';
+let openSection=null;
+let qualitiesOpen=false;
+let studyVerse=0;
+let reflectVerse=0;
+
+// Recall state
+const DECKS=[
+  {key:'all', label:'All 65 cards',            sub:'Full deck · shuffled'},
+  {key:'s1',  label:'Section 1 — Terms',        sub:'30 cards · shuffled'},
+  {key:'s2',  label:'Section 2 — 20 Qualities', sub:'20 cards · in order'},
+  {key:'s3',  label:'Section 3 — Analogies',    sub:'15 cards · shuffled'},
+  {key:'weak',label:'Weak cards only',          sub:'Cards you missed or got partial'}
+];
+let selDeck='all', deck=[], deckIdx=0, flipped=false;
+let sK=0,sP=0,sM=0,scores={};
+
+function loadScores(){try{scores=JSON.parse(localStorage.getItem('bg13rc')||'{}')}catch(e){scores={};}}
+function saveScores(){localStorage.setItem('bg13rc',JSON.stringify(scores));}
+function weakCards(){return CARDS.filter(c=>scores[c.id]==='missed'||scores[c.id]==='partial');}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildDeck(k){
+  let c;
+  if(k==='all')c=[...CARDS];
+  else if(k==='s1')c=CARDS.filter(x=>x.id<=30);
+  else if(k==='s2')c=CARDS.filter(x=>x.id>=31&&x.id<=50);
+  else if(k==='s3')c=CARDS.filter(x=>x.id>=51);
+  else c=weakCards();
+  return k==='s2'?c:shuffle(c);
+}
+
+// ═══════════════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════════════
+function showTab(t){
+  curTab=t;
+  ['structure','study','recall','reflect'].forEach(x=>{
+    document.getElementById('tab-'+x).style.display=x===t?'block':'none';
+  });
+  document.querySelectorAll('.tab').forEach((el,i)=>{
+    el.classList.toggle('active',['structure','study','recall','reflect'][i]===t);
+  });
+  if(t==='structure') renderStructure();
+  else if(t==='study') renderStudy();
+  else if(t==='recall') renderRecall();
+  else if(t==='reflect') renderReflect();
+}
+
+// ═══════════════════════════════════════════════
+// STRUCTURE TAB
+// ═══════════════════════════════════════════════
+function renderStructure(){
+  const el=document.getElementById('tab-structure');
+  el.innerHTML=`
+    <div class="conn-box">
+      <div class="conn-title">Chapter connection · 12 → 13</div>
+      <div class="conn-point">Chapters 13–18 fulfill Kṛṣṇa's promise in 12.7 — supplying the philosophical knowledge needed to exit material entanglement</div>
+      <div class="conn-point">The entire Gītā is bhakti — first 6: bhakti through works; middle 6: bhakti itself; last 6: bhakti through knowledge</div>
+      <div class="conn-point">Jñāna without bhakti is useless. Bhakti in the middle lends value to both karma and jñāna</div>
+    </div>
+    <div id="secs-container"></div>
+    <div class="q-wrap" id="q-wrap"></div>`;
+  renderSections();
+  renderQualitiesToggle();
+}
+
+function renderSections(){
+  const c=document.getElementById('secs-container');
+  c.innerHTML='';
+  SECTIONS.forEach((s,i)=>{
+    const isOpen=openSection===i;
+    const wrap=document.createElement('div');
+    wrap.className='sec-wrap';
+    wrap.innerHTML=`
+      <div class="sec-row${isOpen?' open':''}">
+        <div class="sec-num">${s.num}</div>
+        <div class="sec-info">
+          <div class="sec-title">${s.title}</div>
+          <div class="sec-sub">${s.sub}</div>
+          ${s.verses?`<div class="sec-verses">${s.verses}</div>`:''}
+        </div>
+        <div class="sec-arrow">›</div>
+      </div>
+      <div class="sec-detail${isOpen?' open':''}">
+        <div class="detail-inner">
+          ${s.pa?`<div class="detail-pa">${s.pa}</div>`:''}
+          ${s.points.map(p=>`<div class="detail-point">${p}</div>`).join('')}
+        </div>
+      </div>`;
+    wrap.querySelector('.sec-row').addEventListener('click',()=>{
+      openSection=openSection===i?null:i;
+      renderSections();
+    });
+    c.appendChild(wrap);
+  });
+}
+
+function renderQualitiesToggle(){
+  const w=document.getElementById('q-wrap');
+  w.innerHTML=`
+    <div class="q-row${qualitiesOpen?' open':''}">
+      <div class="q-info">
+        <div class="q-title">The 20 qualities of knowledge</div>
+        <div class="q-sub">Texts 8–12 · Jñāna as a way of being</div>
+      </div>
+      <div class="q-arrow">›</div>
+    </div>
+    <div class="q-detail${qualitiesOpen?' open':''}">
+      <div class="q-grid">
+        ${QUALITIES.map((q,i)=>`<div class="q-item">
+          <span class="q-num">${i+1}. ${q[0]}</span>
+          <span class="q-def">${q[1]}</span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  w.querySelector('.q-row').addEventListener('click',()=>{
+    qualitiesOpen=!qualitiesOpen;
+    renderQualitiesToggle();
+  });
+}
+
+// ═══════════════════════════════════════════════
+// STUDY TAB
+// ═══════════════════════════════════════════════
+function makeVNav(cur, fn){
+  return '<div class="vnav">'+VERSES.map((v,i)=>{
+    const saved=localStorage.getItem('refl_'+i)||'';
+    return `<button class="vn${i===cur?' active':''}${saved?' done':''}" onclick="${fn}(${i})">${v.label.replace('Texts ','').replace('Text ','')}</button>`;
+  }).join('')+'</div>';
+}
+
+function renderStudy(i){
+  if(i!==undefined) studyVerse=i;
+  const v=VERSES[studyVerse];
+  document.getElementById('tab-study').innerHTML=
+    makeVNav(studyVerse,'renderStudy')+
+    `<div class="study-card">
+      <div class="lbl">Śrīla Prabhupāda · ${v.label}</div>
+      <div class="verse-head"><div class="vbig">13</div><div class="vsec">${v.section}</div></div>
+      <div class="translation">${v.translation}</div>
+      <div class="elbl">Essence</div>
+      <div class="essence">${v.essence}</div>
+      <div class="terms">${v.terms.map(t=>`<span class="term">${t}</span>`).join('')}</div>
+    </div>
+    <div class="navrow">
+      ${studyVerse>0?`<button class="nbtn" onclick="renderStudy(${studyVerse-1})">← Previous</button>`:'<span></span>'}
+      ${studyVerse<VERSES.length-1?`<button class="nbtn" onclick="renderStudy(${studyVerse+1})">Next →</button>`:'<span></span>'}
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════
+// RECALL TAB
+// ═══════════════════════════════════════════════
+function renderRecall(){
+  document.getElementById('tab-recall').innerHTML=
+    deck.length===0?renderRecallMenu():renderRecallCard();
+  bindRecall();
+}
+
+function renderRecallMenu(){
+  loadScores();
+  const w=weakCards().length, done=Object.keys(scores).length;
+  const k=Object.values(scores).filter(v=>v==='knew').length;
+  const p=Object.values(scores).filter(v=>v==='partial').length;
+  const m=Object.values(scores).filter(v=>v==='missed').length;
+  let h='';
+  if(done>0) h+=`<div class="stats-bar">
+    <div class="stat knew"><span class="stat-n">${k}</span><span class="stat-l">Strong</span></div>
+    <div class="stat partial"><span class="stat-n">${p}</span><span class="stat-l">Partial</span></div>
+    <div class="stat missed"><span class="stat-n">${m}</span><span class="stat-l">Weak</span></div>
+    <div class="stat unseen"><span class="stat-n">${65-done}</span><span class="stat-l">Unseen</span></div>
+  </div>`;
+  h+=`<div class="mode-wrap">`;
+  DECKS.forEach(d=>{
+    const cnt=d.key==='all'?65:d.key==='s1'?30:d.key==='s2'?20:d.key==='s3'?15:w;
+    const dis=d.key==='weak'&&w===0;
+    h+=`<div class="mode-btn${selDeck===d.key?' active':''}${dis?' disabled':''}" data-k="${d.key}">
+      <span class="mode-title">${d.label}</span>
+      <span class="mode-sub">${d.key==='weak'?cnt+' card'+(cnt!==1?'s':''):d.sub}</span>
+    </div>`;
+  });
+  h+=`</div><button class="start-btn" id="startBtn">Start deck →</button>`;
+  if(done>0) h+=`<button class="reset-btn" id="resetBtn" style="margin-top:.5rem;">Reset all scores</button>`;
+  return h;
+}
+
+function renderRecallCard(){
+  if(deckIdx>=deck.length) return renderRecallSummary();
+  const c=deck[deckIdx], tot=deck.length, pct=Math.round((deckIdx/tot)*100);
+  const cardClass=flipped?'card-box card-back-box':'card-box card-front-box';
+  const cardContent=flipped
+    ?`<div class="card-sec">${c.s}</div><div class="card-type">${c.t}</div><div class="card-bt">${c.bt}</div><div class="card-ans">${c.a}</div><div class="card-num">${deckIdx+1} / ${tot}</div>`
+    :`<div class="card-sec">${c.s}</div><div class="card-type">${c.t}</div><div class="card-q">${c.q}</div><div class="card-hint">Tap the card to see the answer</div><div class="card-num">${deckIdx+1} / ${tot}</div>`;
+  return `
+    <div class="prog-wrap">
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="prog-label">${deckIdx} of ${tot} done</div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat knew"><span class="stat-n">${sK}</span><span class="stat-l">Knew</span></div>
+      <div class="stat partial"><span class="stat-n">${sP}</span><span class="stat-l">Partial</span></div>
+      <div class="stat missed"><span class="stat-n">${sM}</span><span class="stat-l">Missed</span></div>
+    </div>
+    <div class="${cardClass}" id="cardBox">${cardContent}</div>
+    ${flipped?`<div class="rating-label">How did you do on this card?</div>
+    <div class="rating-wrap">
+      <button class="r-btn r-knew" id="rK">✓ Knew it</button>
+      <button class="r-btn r-partial" id="rP">~ Partial</button>
+      <button class="r-btn r-missed" id="rM">✗ Missed</button>
+    </div>`:''}
+    <div class="nav-row">
+      <button class="nav-btn" id="prevBtn" ${deckIdx===0?'disabled':''}>← Previous</button>
+      <button class="nav-btn" id="nextBtn" ${deckIdx===tot-1?'disabled':''}>Next →</button>
+    </div>
+    <button class="reset-btn" id="menuBtn" style="margin-top:.25rem;">Back to menu</button>`;
+}
+
+function renderRecallSummary(){
+  const tot=deck.length, pct=tot>0?Math.round((sK/tot)*100):0, w=weakCards().length;
+  return `<div class="summary">
+    <div class="sum-title">Deck complete</div>
+    <div class="sum-sub">${tot} cards · ${pct}% strong this session</div>
+    <div class="sum-stats">
+      <div class="sum-stat knew"><span class="sum-n">${sK}</span><span class="sum-l">Knew it</span></div>
+      <div class="sum-stat partial"><span class="sum-n">${sP}</span><span class="sum-l">Partial</span></div>
+      <div class="sum-stat missed"><span class="sum-n">${sM}</span><span class="sum-l">Missed</span></div>
+    </div>
+    <div class="sum-actions">
+      ${sP+sM>0?`<button class="sum-btn sum-weak" id="sumW">Practice weak cards (${sP+sM})</button>`:''}
+      <button class="sum-btn sum-primary" id="sumA">Run this deck again</button>
+      <button class="sum-btn sum-secondary" id="sumMenu">Back to menu</button>
+    </div>
+  </div>`;
+}
+
+function rateCard(r){
+  scores[deck[deckIdx].id]=r; saveScores();
+  if(r==='knew')sK++; else if(r==='partial')sP++; else sM++;
+  deckIdx++; flipped=false; renderRecall();
+}
+
+function bindRecall(){
+  const $=id=>document.getElementById(id);
+  document.querySelectorAll('#tab-recall .mode-btn:not(.disabled)').forEach(b=>{
+    b.addEventListener('click',()=>{selDeck=b.dataset.k;renderRecall();});
+  });
+  if($('startBtn')) $('startBtn').addEventListener('click',()=>{
+    deck=buildDeck(selDeck);deckIdx=0;flipped=false;sK=0;sP=0;sM=0;renderRecall();
+  });
+  if($('resetBtn')) $('resetBtn').addEventListener('click',()=>{scores={};saveScores();deck=[];renderRecall();});
+  if($('cardBox')) $('cardBox').addEventListener('click',()=>{flipped=!flipped;renderRecall();});
+  if($('prevBtn')) $('prevBtn').addEventListener('click',()=>{if(deckIdx>0){deckIdx--;flipped=false;renderRecall();}});
+  if($('nextBtn')) $('nextBtn').addEventListener('click',()=>{if(deckIdx<deck.length){deckIdx++;flipped=false;renderRecall();}});
+  if($('menuBtn')) $('menuBtn').addEventListener('click',()=>{deck=[];renderRecall();});
+  if($('rK')) $('rK').addEventListener('click',()=>rateCard('knew'));
+  if($('rP')) $('rP').addEventListener('click',()=>rateCard('partial'));
+  if($('rM')) $('rM').addEventListener('click',()=>rateCard('missed'));
+  if($('sumW')) $('sumW').addEventListener('click',()=>{selDeck='weak';deck=buildDeck('weak');deckIdx=0;flipped=false;sK=0;sP=0;sM=0;renderRecall();});
+  if($('sumA')) $('sumA').addEventListener('click',()=>{deck=buildDeck(selDeck);deckIdx=0;flipped=false;sK=0;sP=0;sM=0;renderRecall();});
+  if($('sumMenu')) $('sumMenu').addEventListener('click',()=>{deck=[];renderRecall();});
+}
+
+// ═══════════════════════════════════════════════
+// REFLECT TAB
+// ═══════════════════════════════════════════════
+function renderReflect(i){
+  if(i!==undefined) reflectVerse=i;
+  const v=VERSES[reflectVerse];
+  const saved=localStorage.getItem('refl_'+reflectVerse)||'';
+  const savedDate=localStorage.getItem('refl_date_'+reflectVerse)||'';
+  document.getElementById('tab-reflect').innerHTML=
+    makeVNav(reflectVerse,'renderReflect')+
+    `<div class="reflect-card">
+      <div class="lbl">Reflection · ${v.label}</div>
+      <div class="prompt-text">${v.prompt}</div>
+      <textarea class="reflect-area" id="ri" placeholder="Write your reflection here...">${saved}</textarea>
+      <button class="save-btn" onclick="saveReflection(${reflectVerse})">Save</button>
+      <div class="saved-msg" id="sm">Saved.</div>
+      ${savedDate?`<div class="saved-date">Last saved: ${savedDate}</div>`:''}
+    </div>
+    <div class="navrow">
+      ${reflectVerse>0?`<button class="nbtn" onclick="renderReflect(${reflectVerse-1})">← Previous</button>`:'<span></span>'}
+      ${reflectVerse<VERSES.length-1?`<button class="nbtn" onclick="renderReflect(${reflectVerse+1})">Next →</button>`:'<span></span>'}
+    </div>`;
+}
+
+function saveReflection(i){
+  const t=document.getElementById('ri').value;
+  localStorage.setItem('refl_'+i,t);
+  const d=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  localStorage.setItem('refl_date_'+i,d);
+  const m=document.getElementById('sm');
+  if(m){m.style.display='block';setTimeout(()=>{if(m)m.style.display='none';},2000);}
+  // Update nav dots
+  document.querySelectorAll('#tab-reflect .vn').forEach((btn,idx)=>{
+    if(localStorage.getItem('refl_'+idx)) btn.classList.add('done');
+  });
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+loadScores();
+renderStructure();
+</script>
+</body>
+</html>
